@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CalculatorService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Demo Calculator</a> &gt; <a href="index.source.html" class="el_package">com.demo.calculator.service</a> &gt; <span class="el_source">CalculatorService.java</span></div><h1>CalculatorService.java</h1><pre class="source lang-java linenums">package com.demo.calculator.service;
+
+import com.demo.calculator.model.CalculationRequest;
+import com.demo.calculator.model.CalculationResult;
+import org.springframework.stereotype.Service;
+
+@Service
+<span class="fc" id="L8">public class CalculatorService {</span>
+
+    public CalculationResult calculate(CalculationRequest request) {
+<span class="fc" id="L11">        double num1 = request.getNum1();</span>
+<span class="fc" id="L12">        double num2 = request.getNum2();</span>
+<span class="fc" id="L13">        String operation = request.getOperation();</span>
+
+<span class="pc bpc" id="L15" title="2 of 4 branches missed.">        if (operation == null || operation.isBlank()) {</span>
+<span class="nc" id="L16">            return new CalculationResult(&quot;Operation cannot be empty.&quot;);</span>
+        }
+
+<span class="pc bpc" id="L19" title="1 of 7 branches missed.">        return switch (operation.toLowerCase()) {</span>
+<span class="fc" id="L20">            case &quot;add&quot;      -&gt; new CalculationResult(num1, num2, operation, add(num1, num2));</span>
+<span class="fc" id="L21">            case &quot;subtract&quot; -&gt; new CalculationResult(num1, num2, operation, subtract(num1, num2));</span>
+<span class="fc" id="L22">            case &quot;multiply&quot; -&gt; new CalculationResult(num1, num2, operation, multiply(num1, num2));</span>
+<span class="fc" id="L23">            case &quot;divide&quot;   -&gt; divide(num1, num2, operation);</span>
+<span class="nc" id="L24">            case &quot;modulus&quot;  -&gt; modulus(num1, num2, operation);</span>
+<span class="fc" id="L25">            case &quot;power&quot;    -&gt; new CalculationResult(num1, num2, operation, power(num1, num2));</span>
+<span class="fc" id="L26">            default         -&gt; new CalculationResult(&quot;Unknown operation: &quot; + operation);</span>
+        };
+    }
+
+<span class="fc" id="L30">    public double add(double a, double b)      { return a + b; }</span>
+<span class="fc" id="L31">    public double subtract(double a, double b) { return a - b; }</span>
+<span class="fc" id="L32">    public double multiply(double a, double b) { return a * b; }</span>
+<span class="fc" id="L33">    public double power(double a, double b)    { return Math.pow(a, b); }</span>
+
+    public CalculationResult divide(double a, double b, String op) {
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        if (b == 0) return new CalculationResult(&quot;Division by zero is not allowed.&quot;);</span>
+<span class="fc" id="L37">        return new CalculationResult(a, b, op, a / b);</span>
+    }
+
+    public CalculationResult modulus(double a, double b, String op) {
+<span class="nc bnc" id="L41" title="All 2 branches missed.">        if (b == 0) return new CalculationResult(&quot;Modulus by zero is not allowed.&quot;);</span>
+<span class="nc" id="L42">        return new CalculationResult(a, b, op, a % b);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

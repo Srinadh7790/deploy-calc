@@ -1,0 +1,6 @@
+com/demo/calculator/controller/CalculatorController.class
+com/demo/calculator/model/CalculationResult.class
+com/demo/calculator/service/CalculatorService.class
+com/demo/calculator/CalculatorApplication.class
+com/demo/calculator/config/WebConfig.class
+com/demo/calculator/model/CalculationRequest.class

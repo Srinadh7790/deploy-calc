@@ -1,0 +1,6 @@
+/root/maven/calculator-with-dockerfile/src/main/java/com/demo/calculator/config/WebConfig.java
+/root/maven/calculator-with-dockerfile/src/main/java/com/demo/calculator/CalculatorApplication.java
+/root/maven/calculator-with-dockerfile/src/main/java/com/demo/calculator/model/CalculationResult.java
+/root/maven/calculator-with-dockerfile/src/main/java/com/demo/calculator/service/CalculatorService.java
+/root/maven/calculator-with-dockerfile/src/main/java/com/demo/calculator/controller/CalculatorController.java
+/root/maven/calculator-with-dockerfile/src/main/java/com/demo/calculator/model/CalculationRequest.java
